@@ -1,0 +1,684 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Starfield from '../components/Starfield.astro';
+import Hero from '../components/Hero.astro';
+import CategorySection from '../components/CategorySection.astro';
+import Recommendations from '../components/Recommendations.astro';
+import Footer from '../components/Footer.astro';
+
+const dependencies = [
+  {
+    name: "Next.js", version: "15.x",
+    description: "React framework para producción con renderizado híbrido, rutas y optimizaciones automáticas.",
+    category: "Meta Frameworks", link: "https://nextjs.org", slug: "nextdotjs",
+  },
+  {
+    name: "Astro", version: "6.x",
+    description: "Framework todo-en-uno para sitios rápidos con cero JS por defecto y soporte multiplataforma.",
+    category: "Meta Frameworks", link: "https://astro.build", slug: "astro",
+  },
+  {
+    name: "Nuxt", version: "3.x",
+    description: "Framework intuitivo para Vue.js con SSR, SSG, auto-imports y módulos potentes.",
+    category: "Meta Frameworks", link: "https://nuxt.com", slug: "nuxtdotjs",
+  },
+  {
+    name: "Remix", version: "2.x",
+    description: "Framework web con énfasis en web standards, nested routes y formularios progresivos.",
+    category: "Meta Frameworks", link: "https://remix.run", slug: "remix",
+  },
+  {
+    name: "SvelteKit", version: "2.x",
+    description: "Framework para construir aplicaciones Svelte con SSR, rutas y adaptadores universales.",
+    category: "Meta Frameworks", link: "https://kit.svelte.dev", slug: "svelte",
+  },
+  {
+    name: "Qwik", version: "1.x",
+    description: "Framework resumible con carga instantánea gracias a su enfoque de hidratación diferida.",
+    category: "Meta Frameworks", link: "https://qwik.dev", slug: "qwik",
+  },
+  {
+    name: "React", version: "19.x",
+    description: "Biblioteca para interfaces de usuario con componentes declarativos y ecosistema masivo.",
+    category: "Frameworks Frontend", link: "https://react.dev", slug: "react",
+  },
+  {
+    name: "Vue.js", version: "3.x",
+    description: "Framework progresivo con API de composición, reactividad y ecosistema oficial completo.",
+    category: "Frameworks Frontend", link: "https://vuejs.org", slug: "vuedotjs",
+  },
+  {
+    name: "Angular", version: "18.x",
+    description: "Plataforma de aplicaciones web con TypeScript, DI, routing y CLI integrados.",
+    category: "Frameworks Frontend", link: "https://angular.dev", slug: "angular",
+  },
+  {
+    name: "Svelte", version: "5.x",
+    description: "Compilador que transforma componentes en código vanilla JS eficiente y reactivo.",
+    category: "Frameworks Frontend", link: "https://svelte.dev", slug: "svelte",
+  },
+  {
+    name: "Solid", version: "1.x",
+    description: "Biblioteca reactiva sin Virtual DOM con rendimiento excepcional y señales granulares.",
+    category: "Frameworks Frontend", link: "https://solidjs.com", slug: "solid",
+  },
+  {
+    name: "Preact", version: "10.x",
+    description: "Alternativa a React de solo 3kB con la misma API moderna y rendimiento superior.",
+    category: "Frameworks Frontend", link: "https://preactjs.com", slug: "preact",
+  },
+  {
+    name: "Alpine.js", version: "3.x",
+    description: "Framework ligero tipo Tailwind para JS, con comportamiento declarativo directo en HTML.",
+    category: "Frameworks Frontend", link: "https://alpinejs.dev", slug: "alpinedotjs",
+  },
+  {
+    name: "Lit", version: "3.x",
+    description: "Biblioteca simple para construir web components rápidos con lit-html y reactive controllers.",
+    category: "Frameworks Frontend", link: "https://lit.dev", slug: "lit",
+  },
+  {
+    name: "HTMX", version: "2.x",
+    description: "Accede a AJAX, CSS Transitions y WebSockets directamente desde HTML sin JS.",
+    category: "Frameworks Frontend", link: "https://htmx.org", slug: "htmx",
+  },
+  {
+    name: "Stencil", version: "4.x",
+    description: "Compilador que genera web components estándar con lazy-loading y tree-shaking.",
+    category: "Frameworks Frontend", link: "https://stenciljs.com", slug: "stencil",
+  },
+  {
+    name: "Tailwind CSS", version: "4.x",
+    description: "Framework utility-first para diseños rápidos con clases atómicas y diseño system.",
+    category: "CSS", link: "https://tailwindcss.com", slug: "tailwindcss",
+  },
+  {
+    name: "Bootstrap", version: "5.x",
+    description: "El framework CSS más popular con componentes responsive y sistema de rejilla.",
+    category: "CSS", link: "https://getbootstrap.com", slug: "bootstrap",
+  },
+  {
+    name: "UnoCSS", version: "0.x",
+    description: "Motor CSS utility-first instantáneo con reglas on-demand y cero tiempo de ejecución.",
+    category: "CSS", link: "https://unocss.dev", slug: "unocss",
+  },
+  {
+    name: "Open Props", version: "1.x",
+    description: "Variables CSS súper-diseñadas para crear sistemas de diseño consistentes y accesibles.",
+    category: "CSS", link: "https://open-props.style", slug: null, fallback: "OP",
+  },
+  {
+    name: "Pico CSS", version: "2.x",
+    description: "Framework CSS minimalista con semántica HTML nativa para diseño limpio sin clases.",
+    category: "CSS", link: "https://picocss.com", slug: "picocss",
+  },
+  {
+    name: "Bulma", version: "1.x",
+    description: "Framework CSS moderno con Flexbox, componentes elegantes y sin JavaScript.",
+    category: "CSS", link: "https://bulma.io", slug: "bulma",
+  },
+  {
+    name: "DaisyUI", version: "4.x",
+    description: "Componentes UI para Tailwind CSS con temas, accesibilidad y personalización fácil.",
+    category: "CSS", link: "https://daisyui.com", slug: "daisyui",
+  },
+  {
+    name: "Vite", version: "6.x",
+    description: "Build tool ultrarrápida con HMR instantáneo, soporte nativo de ESM y plugins.",
+    category: "Herramientas de Build", link: "https://vitejs.dev", slug: "vite",
+  },
+  {
+    name: "Webpack", version: "5.x",
+    description: "Empaquetador de módulos extensible con loaders, plugins y code splitting maduro.",
+    category: "Herramientas de Build", link: "https://webpack.js.org", slug: "webpack",
+  },
+  {
+    name: "Turbopack", version: "alpha",
+    description: "Empaquetador incremental en Rust de próxima generación para aplicaciones grandes.",
+    category: "Herramientas de Build", link: "https://turbo.build/pack", slug: null, fallback: "TP",
+  },
+  {
+    name: "Rollup", version: "4.x",
+    description: "Empaquetador de módulos ES con tree-shaking eficiente para librerías y paquetes.",
+    category: "Herramientas de Build", link: "https://rollupjs.org", slug: "rollupdotjs",
+  },
+  {
+    name: "esbuild", version: "0.x",
+    description: "Empaquetador extremadamente rápido escrito en Go, usado por Vite y otros.",
+    category: "Herramientas de Build", link: "https://esbuild.github.io", slug: "esbuild",
+  },
+  {
+    name: "Parcel", version: "2.x",
+    description: "Empaquetador zero-config con soporte nativo para TypeScript, JSX y assets.",
+    category: "Herramientas de Build", link: "https://parceljs.org", slug: "parcel",
+  },
+  {
+    name: "Bun", version: "1.x",
+    description: "Runtime y toolkit todo-en-uno: empaquetador, bundler, runner y package manager.",
+    category: "Herramientas de Build", link: "https://bun.sh", slug: "bun",
+  },
+  {
+    name: "Node.js", version: "22.x",
+    description: "Runtime de JavaScript del lado del servidor con event-loop asíncrono y npm.",
+    category: "Runtimes y Lenguajes", link: "https://nodejs.org", slug: "nodedotjs",
+  },
+  {
+    name: "Deno", version: "2.x",
+    description: "Runtime seguro con TypeScript nativo, módulos URL y permisos explícitos.",
+    category: "Runtimes y Lenguajes", link: "https://deno.com", slug: "deno",
+  },
+  {
+    name: "TypeScript", version: "5.x",
+    description: "Superset de JavaScript con tipos estáticos, genéricos y herramientas avanzadas.",
+    category: "Runtimes y Lenguajes", link: "https://typescriptlang.org", slug: "typescript",
+  },
+  {
+    name: "Biome", version: "1.x",
+    description: "Toolchain unificado con formateador y linter en Rust, sucesor de Rome.",
+    category: "Runtimes y Lenguajes", link: "https://biomejs.dev", slug: "biome",
+  },
+  {
+    name: "ESLint", version: "9.x",
+    description: "Linter configurable para JavaScript y TypeScript con reglas personalizadas y plugins.",
+    category: "Runtimes y Lenguajes", link: "https://eslint.org", slug: "eslint",
+  },
+  {
+    name: "Prettier", version: "3.x",
+    description: "Formateador de código opinado con soporte para múltiples lenguajes y consistencia.",
+    category: "Runtimes y Lenguajes", link: "https://prettier.io", slug: "prettier",
+  },
+  {
+    name: "Vitest", version: "3.x",
+    description: "Framework de testing nativo de Vite con Jest-compat, ESM y HMR para tests.",
+    category: "Testing", link: "https://vitest.dev", slug: "vitest",
+  },
+  {
+    name: "Playwright", version: "1.x",
+    description: "Framework de testing E2E multiplataforma con grabación, emulación y redes.",
+    category: "Testing", link: "https://playwright.dev", slug: "playwright",
+  },
+  {
+    name: "Cypress", version: "14.x",
+    description: "Testing E2E para web con time-travel, debugging visual y CI integrado.",
+    category: "Testing", link: "https://cypress.io", slug: "cypress",
+  },
+  {
+    name: "Jest", version: "30.x",
+    description: "Framework de testing con expectativas, mocks y cobertura de código integrada.",
+    category: "Testing", link: "https://jestjs.io", slug: "jest",
+  },
+  {
+    name: "Testing Library", version: "10.x",
+    description: "Utilidades ligeras para testing de componentes centrado en comportamiento de usuario.",
+    category: "Testing", link: "https://testing-library.com", slug: "testinglibrary",
+  },
+  {
+    name: "Storybook", version: "8.x",
+    description: "Taller frontend para desarrollar componentes UI de forma aislada con documentación.",
+    category: "Testing", link: "https://storybook.js.org", slug: "storybook",
+  },
+  {
+    name: "Husky", version: "9.x",
+    description: "Gestor de Git hooks moderno para automatizar linting y tests en commits.",
+    category: "Testing", link: "https://typicode.github.io/husky", slug: null, fallback: "H",
+  },
+  {
+    name: "pnpm", version: "10.x",
+    description: "Package manager rápido con almacenamiento global, estricto y enlaces simbólicos.",
+    category: "Gestores de Paquetes", link: "https://pnpm.io", slug: "pnpm",
+  },
+  {
+    name: "npm", version: "11.x",
+    description: "Package manager oficial de Node.js con el registro más grande de paquetes.",
+    category: "Gestores de Paquetes", link: "https://npmjs.com", slug: "npm",
+  },
+  {
+    name: "Yarn", version: "4.x",
+    description: "Package manager rápido y seguro con workspaces, PnP y caché sin conexión.",
+    category: "Gestores de Paquetes", link: "https://yarnpkg.com", slug: "yarn",
+  },
+  {
+    name: "Prisma", version: "6.x",
+    description: "ORM moderno con schema declarativo, migraciones y studio visual de datos.",
+    category: "Bases de Datos y ORMs", link: "https://prisma.io", slug: "prisma",
+  },
+  {
+    name: "Drizzle", version: "0.x",
+    description: "ORM TypeScript-first con SQL-like API, queries tipadas y sin magia.",
+    category: "Bases de Datos y ORMs", link: "https://orm.drizzle.team", slug: "drizzle",
+  },
+  {
+    name: "Mongoose", version: "8.x",
+    description: "ODM para MongoDB con schema validation, middleware y population de datos.",
+    category: "Bases de Datos y ORMs", link: "https://mongoosejs.com", slug: "mongoose",
+  },
+  {
+    name: "TypeORM", version: "0.x",
+    description: "ORM para TypeScript/JS con soporte para MySQL, PostgreSQL, SQLite y más.",
+    category: "Bases de Datos y ORMs", link: "https://typeorm.io", slug: "typeorm",
+  },
+  {
+    name: "SQLite", version: "3.x",
+    description: "Base de datos SQL embebida sin servidor, cero configuración y archivo único.",
+    category: "Bases de Datos y ORMs", link: "https://sqlite.org", slug: "sqlite",
+  },
+  {
+    name: "Supabase", version: "2.x",
+    description: "Alternativa open-source a Firebase con PostgreSQL, auth, storage y edge functions.",
+    category: "Bases de Datos y ORMs", link: "https://supabase.com", slug: "supabase",
+  },
+  {
+    name: "Auth.js", version: "5.x",
+    description: "Autenticación para frameworks web con múltiples proveedores OAuth y adaptadores DB.",
+    category: "Auth y Backend", link: "https://authjs.dev", slug: "authjs",
+  },
+  {
+    name: "Clerk", version: "6.x",
+    description: "Plataforma de autenticación y gestión de usuarios con UI personalizable.",
+    category: "Auth y Backend", link: "https://clerk.com", slug: "clerk",
+  },
+  {
+    name: "Hono", version: "4.x",
+    description: "Framework web ultrarrápido para Edge, Deno, Bun y Node con API tipo Express.",
+    category: "Auth y Backend", link: "https://hono.dev", slug: "hono",
+  },
+  {
+    name: "Express", version: "5.x",
+    description: "Framework web minimalista para Node.js con middleware y routing flexible.",
+    category: "Auth y Backend", link: "https://expressjs.com", slug: "express",
+  },
+  {
+    name: "Fastify", version: "5.x",
+    description: "Framework web rápido y eficiente con schema-based validation y plugins.",
+    category: "Auth y Backend", link: "https://fastify.dev", slug: "fastify",
+  },
+  {
+    name: "tRPC", version: "11.x",
+    description: "APIs end-to-end typesafe sin codegen, con auto-completado en cliente y servidor.",
+    category: "Auth y Backend", link: "https://trpc.io", slug: "trpc",
+  },
+  {
+    name: "Socket.io", version: "4.x",
+    description: "Biblioteca para comunicación bidireccional en tiempo real con WebSocket y fallback.",
+    category: "Auth y Backend", link: "https://socket.io", slug: "socketdotio",
+  },
+  {
+    name: "Zustand", version: "5.x",
+    description: "Estado global pequeño, rápido y escalable con API basada en hooks y sin boilerplate.",
+    category: "Estado y Datos", link: "https://zustand-demo.pmnd.rs", slug: "zustand",
+  },
+  {
+    name: "Redux", version: "5.x",
+    description: "Contenedor predecible de estado global con middleware, DevTools y RTK.",
+    category: "Estado y Datos", link: "https://redux.js.org", slug: "redux",
+  },
+  {
+    name: "Pinia", version: "3.x",
+    description: "Manejador de estado intuitivo para Vue con TypeScript, DevTools y plugins.",
+    category: "Estado y Datos", link: "https://pinia.vuejs.org", slug: "pinia",
+  },
+  {
+    name: "Jotai", version: "2.x",
+    description: "Estado atómico para React con API minimalista, derivaciones y suspenso.",
+    category: "Estado y Datos", link: "https://jotai.org", slug: null, fallback: "J",
+  },
+  {
+    name: "TanStack Query", version: "5.x",
+    description: "Gestión de estado asíncrono para fetching, caching y sincronización de datos.",
+    category: "Estado y Datos", link: "https://tanstack.com/query", slug: "reactquery",
+  },
+  {
+    name: "Valtio", version: "2.x",
+    description: "Estado reactivo proxy-based para React con renders optimizados automáticos.",
+    category: "Estado y Datos", link: "https://valtio.pmnd.rs", slug: null, fallback: "V",
+  },
+  {
+    name: "Framer Motion", version: "12.x",
+    description: "Biblioteca de animaciones declarativas para React con gestures y layout animations.",
+    category: "Animación", link: "https://motion.dev", slug: "framer",
+  },
+  {
+    name: "GSAP", version: "3.x",
+    description: "Biblioteca profesional de animaciones con timeline, scrollTrigger y rendimiento superior.",
+    category: "Animación", link: "https://gsap.com", slug: null, fallback: "GS",
+  },
+  {
+    name: "Three.js", version: "0.x",
+    description: "Biblioteca 3D con WebGL para crear gráficos interactivos en el navegador.",
+    category: "Animación", link: "https://threejs.org", slug: "threedotjs",
+  },
+  {
+    name: "Lottie", version: "3.x",
+    description: "Animaciones vectoriales ligeras escalables con render en tiempo real desde JSON.",
+    category: "Animación", link: "https://lottiefiles.com", slug: "lottiefiles",
+  },
+  {
+    name: "Anime.js", version: "4.x",
+    description: "Motor de animaciones ligero con soporte para CSS, SVG, DOM y JS objects.",
+    category: "Animación", link: "https://animejs.com", slug: null, fallback: "A",
+  },
+  {
+    name: "Motion", version: "12.x",
+    description: "API unificada de animaciones para web con animaciones de layout y vistas.",
+    category: "Animación", link: "https://motion.dev", slug: "motion",
+  },
+];
+
+const categories = [...new Set(dependencies.map(d => d.category))];
+const depsWithIdx = dependencies.map((d, i) => ({ ...d, gi: i }));
+
+function hostname(url: string): string {
+  try { return new URL(url).hostname; } catch { return url; }
+}
+---
+
+<Layout>
+	<Starfield />
+	<Hero categories={categories} />
+	<section class="max-w-7xl mx-auto px-6 pb-24">
+		{categories.map(cat => {
+			const items = depsWithIdx.filter(d => d.category === cat);
+			return <CategorySection category={cat} items={items} hostname={hostname} />;
+		})}
+	</section>
+	<Recommendations />
+	<Footer count={dependencies.length} />
+</Layout>
+
+<script>
+(function() {
+	let lang = 'es';
+
+	const enDescs = [
+		'React framework for production with hybrid rendering, routes and automatic optimizations.',
+		'All-in-one framework for fast sites with zero JS by default and cross-platform support.',
+		'Intuitive framework for Vue.js with SSR, SSG, auto-imports and powerful modules.',
+		'Web framework focused on web standards, nested routes and progressive forms.',
+		'Framework for building Svelte apps with SSR, routes and universal adapters.',
+		'Resumable framework with instant loading thanks to its lazy hydration approach.',
+		'Library for building user interfaces with declarative components and massive ecosystem.',
+		'Progressive framework with Composition API, reactivity and complete official ecosystem.',
+		'Web application platform with TypeScript, DI, routing and integrated CLI.',
+		'Compiler that transforms components into efficient reactive vanilla JS code.',
+		'Reactive library without Virtual DOM with exceptional performance and granular signals.',
+		'React alternative at only 3kB with the same modern API and superior performance.',
+		'Lightweight Tailwind-like JS framework with declarative behavior directly in HTML.',
+		'Simple library for building fast web components with lit-html and reactive controllers.',
+		'Access AJAX, CSS Transitions and WebSockets directly from HTML without JS.',
+		'Compiler that generates standard web components with lazy-loading and tree-shaking.',
+		'Utility-first framework for rapid designs with atomic classes and design system.',
+		'The most popular CSS framework with responsive components and grid system.',
+		'Instant utility-first CSS engine with on-demand rules and zero runtime.',
+		'Super-designed CSS variables for creating consistent and accessible design systems.',
+		'Minimalist CSS framework with native HTML semantics for clean design without classes.',
+		'Modern CSS framework with Flexbox, elegant components and no JavaScript.',
+		'UI components for Tailwind CSS with themes, accessibility and easy customization.',
+		'Ultra-fast build tool with instant HMR, native ESM support and plugins.',
+		'Extensible module bundler with loaders, plugins and mature code splitting.',
+		'Next-gen Rust-based incremental bundler for large applications.',
+		'ES module bundler with efficient tree-shaking for libraries and packages.',
+		'Extremely fast bundler written in Go, used by Vite and others.',
+		'Zero-config bundler with native TypeScript, JSX and asset support.',
+		'All-in-one runtime and toolkit: bundler, runner and package manager.',
+		'Server-side JavaScript runtime with async event-loop and npm.',
+		'Secure runtime with native TypeScript, URL modules and explicit permissions.',
+		'JavaScript superset with static types, generics and advanced tooling.',
+		'Unified toolchain with formatter and linter in Rust, successor to Rome.',
+		'Configurable linter for JavaScript and TypeScript with custom rules and plugins.',
+		'Opinionated code formatter with multi-language support and consistency.',
+		'Native Vite testing framework with Jest-compat, ESM and HMR for tests.',
+		'Cross-platform E2E testing framework with recording, emulation and networks.',
+		'E2E web testing with time-travel, visual debugging and integrated CI.',
+		'Testing framework with expectations, mocks and integrated code coverage.',
+		'Lightweight utilities for component testing focused on user behavior.',
+		'Frontend workshop for developing UI components in isolation with documentation.',
+		'Modern Git hooks manager to automate linting and tests on commits.',
+		'Fast package manager with global storage, strict mode and symlinks.',
+		'Official Node.js package manager with the largest package registry.',
+		'Fast and secure package manager with workspaces, PnP and offline cache.',
+		'Modern ORM with declarative schema, migrations and visual data studio.',
+		'TypeScript-first ORM with SQL-like API, typed queries and no magic.',
+		'ODM for MongoDB with schema validation, middleware and data population.',
+		'ORM for TypeScript/JS with MySQL, PostgreSQL, SQLite and more support.',
+		'Serverless embedded SQL database, zero configuration and single file.',
+		'Open-source Firebase alternative with PostgreSQL, auth, storage and edge functions.',
+		'Authentication for web frameworks with multiple OAuth providers and DB adapters.',
+		'User management and authentication platform with customizable UI.',
+		'Ultra-fast web framework for Edge, Deno, Bun and Node with Express-like API.',
+		'Minimalist web framework for Node.js with middleware and flexible routing.',
+		'Fast and efficient web framework with schema-based validation and plugins.',
+		'End-to-end typesafe APIs without codegen, with client-server autocomplete.',
+		'Library for bidirectional real-time communication with WebSocket and fallback.',
+		'Small, fast and scalable global state with hook-based API and no boilerplate.',
+		'Predictable global state container with middleware, DevTools and RTK.',
+		'Intuitive state manager for Vue with TypeScript, DevTools and plugins.',
+		'Atomic state for React with minimal API, derivations and suspense.',
+		'Asynchronous state management for fetching, caching and data synchronization.',
+		'Proxy-based reactive state for React with automatic optimized renders.',
+		'Declarative animation library for React with gestures and layout animations.',
+		'Professional animation library with timeline, scrollTrigger and top performance.',
+		'3D library with WebGL for creating interactive graphics in the browser.',
+		'Lightweight scalable vector animations with real-time rendering from JSON.',
+		'Lightweight animation engine with CSS, SVG, DOM and JS objects support.',
+		'Unified animation API for web with layout animations and view transitions.',
+	];
+
+	const translations = {
+		es: {
+			explorando: 'Explorando el ecosistema web',
+			titulo1: 'ECOSISTEMA',
+			titulo2: 'WEB',
+			'hero-desc': '{deps} frameworks, librerías y herramientas clasificadas en {cats} categorías',
+			'rec-btn': 'Recomendaciones',
+			'rec-titulo': 'STACKS RECOMENDADOS',
+			'rec-desc': 'Combinaciones que realmente funcionan, según mi experiencia',
+			footer: 'Hecho con ❤️ para la comunidad',
+			tecnologias: 'tecnologías',
+			'rec-0-proj': 'E-Commerce',
+			'rec-0-desc': 'Si vas a vender, necesitas SEO, velocidad y pagos.',
+			'rec-0-op': 'Prisma me preocupa para e-commerce real. Las transacciones complejas en Prisma son un dolor de cabeza. He visto proyectos morir por esto. Mi verdad: para e-commerce prefiero Drizzle o SQL crudo. Prisma es cómodo hasta que deja de serlo.',
+			'rec-0-s-0-n': 'Next.js',
+			'rec-0-s-0-r': 'SSR para SEO de productos',
+			'rec-0-s-1-n': 'Tailwind CSS',
+			'rec-0-s-1-r': 'Rapidez para maquetar',
+			'rec-0-s-2-n': 'Drizzle',
+			'rec-0-s-2-r': 'Transacciones complejas sin dolor',
+			'rec-0-s-3-n': 'Auth.js',
+			'rec-0-s-3-r': 'Auth social lista para usar',
+			'rec-0-s-4-n': 'TanStack Query',
+			'rec-0-s-4-r': 'Caché de productos y carrito',
+			'rec-0-s-5-n': 'Stripe',
+			'rec-0-s-5-r': 'El estándar para pagos',
+			'rec-1-proj': 'SaaS App',
+			'rec-1-desc': 'Multi-tenant, suscripciones, dashboards.',
+			'rec-1-op': 'Astro es genial para contenido, pero para dashboards con gráficas en tiempo real, Next.js App Router es más cómodo. Supabase es fantástico al empezar, pero los costos de bandwidth crecen. Mi stack real: Next.js + PostgreSQL + Drizzle + Clerk + TanStack Query.',
+			'rec-1-s-0-n': 'Next.js',
+			'rec-1-s-0-r': 'App Router, mejor para dashboards',
+			'rec-1-s-1-n': 'PostgreSQL',
+			'rec-1-s-1-r': 'Neon o directo, sin middlewares',
+			'rec-1-s-2-n': 'Drizzle',
+			'rec-1-s-2-r': 'ORM simple que no estorba',
+			'rec-1-s-3-n': 'Clerk',
+			'rec-1-s-3-r': 'Auth multi-tenant que escala',
+			'rec-1-s-4-n': 'TanStack Query',
+			'rec-1-s-4-r': 'Estado de servidor sin esfuerzo',
+			'rec-2-proj': 'Blog / CMS',
+			'rec-2-desc': 'Contenido, SEO, velocidad de carga.',
+			'rec-2-op': '100% de acuerdo acá. No hay debate. Astro para SSG, Drizzle + SQLite sin servidor, TypeScript por defecto. Impecable para contenido.',
+			'rec-2-s-0-n': 'Astro',
+			'rec-2-s-0-r': 'SSG nativo, el mejor para contenido',
+			'rec-2-s-1-n': 'Tailwind CSS',
+			'rec-2-s-1-r': 'Estilos consistentes',
+			'rec-2-s-2-n': 'SQLite',
+			'rec-2-s-2-r': 'BD embebida, cero configuración',
+			'rec-2-s-3-n': 'Drizzle',
+			'rec-2-s-3-r': 'ORM tipo-safe, simple',
+			'rec-2-s-4-n': 'TypeScript',
+			'rec-2-s-4-r': 'No negociable',
+			'rec-3-proj': 'Portfolio',
+			'rec-3-desc': 'Tu carta de presentación.',
+			'rec-3-op': 'Correcto. Astro + Tailwind es la combinación sensata. Sin backend ni BD. Framer Motion para animaciones, Three.js solo si realmente lo necesitas. Menos es más.',
+			'rec-3-s-0-n': 'Astro',
+			'rec-3-s-0-r': 'Sitio estático instantáneo',
+			'rec-3-s-1-n': 'Tailwind CSS',
+			'rec-3-s-1-r': 'Personalización sin esfuerzo',
+			'rec-3-s-2-n': 'Framer Motion',
+			'rec-3-s-2-r': 'Animaciones que impactan',
+			'rec-3-s-3-n': 'Three.js',
+			'rec-3-s-3-r': '3D opcional, no obligatorio',
+			'rec-4-proj': 'App en Tiempo Real',
+			'rec-4-desc': 'Chat, notificaciones, colaboración.',
+			'rec-4-op': 'Acá me fui al pasto. Next.js para WebSockets es arriesgado: Vercel tiene timeout. Usa backend separado: Node + Express + Socket.io. O Bun + Elysia/Hono. Frontend con Vite + React. No forces Next.js a hacer lo que no fue diseñado.',
+			'rec-4-s-0-n': 'Node.js',
+			'rec-4-s-0-r': 'Backend separado para WS',
+			'rec-4-s-1-n': 'Socket.io',
+			'rec-4-s-1-r': 'El estándar para tiempo real',
+			'rec-4-s-2-n': 'Express / Hono',
+			'rec-4-s-2-r': 'Servidor HTTP ligero',
+			'rec-4-s-3-n': 'Redis',
+			'rec-4-s-3-r': 'Pub/sub para escalar',
+			'rec-4-s-4-n': 'Vite + React',
+			'rec-4-s-4-r': 'Frontend desacoplado',
+			'rec-5-proj': 'API / Backend Puro',
+			'rec-5-desc': 'Rendimiento, tipos fuertes, concurrencia.',
+			'rec-5-op': 'Buena elección. Pero Bun no es 100% estable en producción. Para startup, adelante. Para banco o sistema crítico, Node + Hono es más seguro. Drizzle liviano para APIs, tRPC elimina fricción.',
+			'rec-5-s-0-n': 'Hono',
+			'rec-5-s-0-r': 'Rápido, corre en cualquier runtime',
+			'rec-5-s-1-n': 'Node.js',
+			'rec-5-s-1-r': 'Más estable que Bun en producción',
+			'rec-5-s-2-n': 'Drizzle',
+			'rec-5-s-2-r': 'ORM liviano para APIs',
+			'rec-5-s-3-n': 'TypeScript',
+			'rec-5-s-3-r': 'Tipado estricto de punta a punta',
+			'rec-5-s-4-n': 'tRPC',
+			'rec-5-s-4-r': 'API typesafe sin codegen',
+		},
+		en: {
+			explorando: 'Exploring the web ecosystem',
+			titulo1: 'WEB',
+			titulo2: 'ECOSYSTEM',
+			'hero-desc': '{deps} frameworks, libraries and tools in {cats} categories',
+			'rec-btn': 'Recommendations',
+			'rec-titulo': 'RECOMMENDED STACKS',
+			'rec-desc': 'Combinations that actually work, based on my experience',
+			footer: 'Made with ❤️ for the community',
+			tecnologias: 'technologies',
+			'rec-0-proj': 'E-Commerce',
+			'rec-0-desc': 'If you sell, you need SEO, speed and payments.',
+			'rec-0-op': 'Prisma worries me for real e-commerce. Complex transactions in Prisma are a headache. Nested $transaction calls and simple queries becoming monsters. I have seen projects die from this. My truth: for e-commerce I prefer Drizzle or raw SQL. Prisma is comfortable until it isnt.',
+			'rec-0-s-0-n': 'Next.js',
+			'rec-0-s-0-r': 'SSR for product SEO',
+			'rec-0-s-1-n': 'Tailwind CSS',
+			'rec-0-s-1-r': 'Fast prototyping',
+			'rec-0-s-2-n': 'Drizzle',
+			'rec-0-s-2-r': 'Complex transactions without pain',
+			'rec-0-s-3-n': 'Auth.js',
+			'rec-0-s-3-r': 'Social auth ready to use',
+			'rec-0-s-4-n': 'TanStack Query',
+			'rec-0-s-4-r': 'Product and cart caching',
+			'rec-0-s-5-n': 'Stripe',
+			'rec-0-s-5-r': 'The standard for payments',
+			'rec-1-proj': 'SaaS App',
+			'rec-1-desc': 'Multi-tenant, subscriptions, dashboards.',
+			'rec-1-op': 'Astro is great for content, but for dashboards with real-time charts, Next.js App Router is more comfortable. Supabase is fantastic to start, but bandwidth costs grow. My real stack: Next.js + PostgreSQL + Drizzle + Clerk + TanStack Query.',
+			'rec-1-s-0-n': 'Next.js',
+			'rec-1-s-0-r': 'App Router, best for dashboards',
+			'rec-1-s-1-n': 'PostgreSQL',
+			'rec-1-s-1-r': 'Neon or direct, no middlewares',
+			'rec-1-s-2-n': 'Drizzle',
+			'rec-1-s-2-r': 'Simple ORM that stays out of the way',
+			'rec-1-s-3-n': 'Clerk',
+			'rec-1-s-3-r': 'Multi-tenant auth that scales',
+			'rec-1-s-4-n': 'TanStack Query',
+			'rec-1-s-4-r': 'Server state without effort',
+			'rec-2-proj': 'Blog / CMS',
+			'rec-2-desc': 'Content, SEO, fast loading.',
+			'rec-2-op': '100% agreed here. No debate. Astro for SSG, Drizzle + SQLite serverless, TypeScript by default. Flawless for content.',
+			'rec-2-s-0-n': 'Astro',
+			'rec-2-s-0-r': 'Native SSG, best for content',
+			'rec-2-s-1-n': 'Tailwind CSS',
+			'rec-2-s-1-r': 'Consistent styles',
+			'rec-2-s-2-n': 'SQLite',
+			'rec-2-s-2-r': 'Embedded DB, zero config',
+			'rec-2-s-3-n': 'Drizzle',
+			'rec-2-s-3-r': 'Type-safe ORM, simple',
+			'rec-2-s-4-n': 'TypeScript',
+			'rec-2-s-4-r': 'Non-negotiable',
+			'rec-3-proj': 'Portfolio',
+			'rec-3-desc': 'Your presentation card.',
+			'rec-3-op': 'Correct. Astro + Tailwind is the sensible combo. No backend or DB needed. Framer Motion for animations, Three.js only if you really need it. Less is more.',
+			'rec-3-s-0-n': 'Astro',
+			'rec-3-s-0-r': 'Instant static site',
+			'rec-3-s-1-n': 'Tailwind CSS',
+			'rec-3-s-1-r': 'Effortless customization',
+			'rec-3-s-2-n': 'Framer Motion',
+			'rec-3-s-2-r': 'Animations that impress',
+			'rec-3-s-3-n': 'Three.js',
+			'rec-3-s-3-r': 'Optional 3D, not required',
+			'rec-4-proj': 'Real-Time App',
+			'rec-4-desc': 'Chat, notifications, collaboration.',
+			'rec-4-op': 'I messed up here. Next.js for WebSockets is risky: Vercel has timeout. Use a separate backend: Node + Express + Socket.io. Or Bun + Elysia/Hono. Frontend with Vite + React. Dont force Next.js to do what it wasnt designed for.',
+			'rec-4-s-0-n': 'Node.js',
+			'rec-4-s-0-r': 'Separate backend for WS',
+			'rec-4-s-1-n': 'Socket.io',
+			'rec-4-s-1-r': 'The standard for real-time',
+			'rec-4-s-2-n': 'Express / Hono',
+			'rec-4-s-2-r': 'Lightweight HTTP server',
+			'rec-4-s-3-n': 'Redis',
+			'rec-4-s-3-r': 'Pub/sub to scale',
+			'rec-4-s-4-n': 'Vite + React',
+			'rec-4-s-4-r': 'Decoupled frontend',
+			'rec-5-proj': 'API / Pure Backend',
+			'rec-5-desc': 'Performance, strong types, concurrency.',
+			'rec-5-op': 'Good choice. But Bun is not 100% stable in production. For a startup, go ahead. For a bank or critical system, Node + Hono is safer. Drizzle is light for APIs, tRPC eliminates friction.',
+			'rec-5-s-0-n': 'Hono',
+			'rec-5-s-0-r': 'Fast, runs on any runtime',
+			'rec-5-s-1-n': 'Node.js',
+			'rec-5-s-1-r': 'More stable than Bun in production',
+			'rec-5-s-2-n': 'Drizzle',
+			'rec-5-s-2-r': 'Light ORM for APIs',
+			'rec-5-s-3-n': 'TypeScript',
+			'rec-5-s-3-r': 'Strict typing end to end',
+			'rec-5-s-4-n': 'tRPC',
+			'rec-5-s-4-r': 'Typesafe API without codegen',
+		}
+	};
+
+	function applyLang(l) {
+		lang = l;
+		const cats = document.querySelectorAll('[data-category]');
+		const catCount = cats.length;
+		const deps = document.querySelectorAll('[data-i18n]');
+		deps.forEach(el => {
+			const key = el.dataset.i18n;
+			if (key?.startsWith('cd-')) {
+				const idx = parseInt(key.split('-')[1], 10);
+				if (l === 'en' && enDescs[idx]) {
+					el.textContent = enDescs[idx];
+				} else {
+					el.textContent = el.getAttribute('data-es') || el.textContent;
+				}
+				if (!el.hasAttribute('data-es')) {
+					el.setAttribute('data-es', el.textContent);
+				}
+				return;
+			}
+			let text = translations[l][key] || translations.es[key];
+			if (key === 'hero-desc') {
+				const total = document.querySelectorAll('.card').length;
+				text = text.replace('{deps}', String(total || 71)).replace('{cats}', String(catCount || 11));
+			}
+			el.textContent = text;
+		});
+		localStorage.setItem('ud-lang', l);
+	}
+
+	const saved = localStorage.getItem('ud-lang');
+	if (saved === 'en' || saved === 'es') {
+		applyLang(saved);
+	}
+})();
+</script>
+
+
+

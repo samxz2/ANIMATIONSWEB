@@ -1,0 +1,65 @@
+---
+import Card from './Card.astro';
+
+export interface Dep {
+	name: string;
+	version: string;
+	description: string;
+	category: string;
+	link: string;
+	slug: string | null;
+	fallback?: string;
+	gi: number;
+}
+
+export interface Props {
+	category: string;
+	items: Dep[];
+	hostname: (url: string) => string;
+}
+
+const { category, items, hostname } = Astro.props;
+const catId = category.replace(/\s+/g, '-').toLowerCase();
+---
+
+<div class="mb-20 cat-section" id={`cat-${catId}`}>
+	<div class="flex items-center gap-4 mb-10 sticky top-16 py-4 bg-gray-950/90 backdrop-blur-sm z-10" data-category>
+		<div class="h-px flex-1 bg-gradient-to-r from-transparent via-gray-700 to-transparent"></div>
+		<h2 class="text-lg md:text-2xl font-bold text-gray-300 whitespace-nowrap">{category}</h2>
+		<span class="text-xs md:text-sm text-gray-600 font-mono">({items.length})</span>
+		<div class="h-px flex-1 bg-gradient-to-r from-transparent via-gray-700 to-transparent"></div>
+	</div>
+	<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5">
+		{items.map((dep, i) => (
+			<Card {...dep} index={i} hostname={hostname} />
+		))}
+	</div>
+</div>
+
+<style>
+	@keyframes sectionFadeIn {
+		from { opacity: 0; transform: translateY(40px); }
+		to { opacity: 1; transform: translateY(0); }
+	}
+	.cat-section {
+		opacity: 0;
+		transform: translateY(40px);
+	}
+	.cat-section.visible {
+		animation: sectionFadeIn 0.7s ease-out forwards;
+	}
+</style>
+
+<script>
+	(function() {
+		const observer = new IntersectionObserver((entries) => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('visible');
+					observer.unobserve(entry.target);
+				}
+			});
+		}, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+		document.querySelectorAll('.cat-section').forEach(el => observer.observe(el));
+	})();
+</script>

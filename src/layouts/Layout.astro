@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<title>ECOSISTEMA WEB - Frameworks, Librerías y Herramientas</title>
+		<meta name="description" content="Catálogo completo con 71+ frameworks, librerías y herramientas del ecosistema web moderno en 11 categorías. Next.js, React, Tailwind, TypeScript y más." />
+		<meta name="keywords" content="frameworks, librerías, herramientas, ecosistema web, nextjs, react, tailwind, typescript, astro, desarrollo web" />
+		<meta name="author" content="Ecosistema Web" />
+		<meta name="robots" content="index, follow" />
+		<link rel="canonical" href="https://ecosistemaweb.dev/" />
+		<link rel="alternate" hreflang="es" href="https://ecosistemaweb.dev/" />
+		<link rel="alternate" hreflang="en" href="https://ecosistemaweb.dev/en/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="ECOSISTEMA WEB - Frameworks, Librerías y Herramientas" />
+		<meta property="og:description" content="Catálogo completo con 71+ frameworks, librerías y herramientas del ecosistema web moderno en 11 categorías." />
+		<meta property="og:url" content="https://ecosistemaweb.dev/" />
+		<meta property="og:locale" content="es_ES" />
+		<meta property="og:site_name" content="Ecosistema Web" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="ECOSISTEMA WEB - Frameworks, Librerías y Herramientas" />
+		<meta name="twitter:description" content="Catálogo completo con 71+ frameworks, librerías y herramientas del ecosistema web moderno en 11 categorías." />
+		<link rel="preconnect" href="https://cdn.simpleicons.org" />
+		<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "CollectionPage",
+			"name": "ECOSISTEMA WEB",
+			"description": "Catálogo completo de frameworks, librerías y herramientas del ecosistema web moderno",
+			"url": "https://ecosistemaweb.dev/",
+			"inLanguage": ["es", "en"],
+			"about": {
+				"@type": "Thing",
+				"name": "Web Development Ecosystem"
+			}
+		}
+		</script>
+	</head>
+	<body class="bg-gray-950 text-white min-h-screen">
+		<header class="fixed top-0 left-0 right-0 z-50 bg-gray-950/80 backdrop-blur-lg border-b border-gray-800/50">
+			<div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+				<a href="/" class="text-lg font-bold bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent hover:opacity-80 transition">
+					🌌 DEV
+				</a>
+				<div class="flex items-center gap-3">
+					<a href="/#recomendaciones" class="hidden sm:inline text-sm font-bold text-emerald-400 hover:text-emerald-300 transition px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/30 rounded-lg">
+						<span data-i18n="rec-btn"></span>
+					</a>
+					<button id="lang-es" class="text-xs px-2 py-1 rounded font-medium text-gray-400 hover:text-white transition lang-btn" data-lang="es">ES</button>
+					<span class="text-gray-700 text-xs">/</span>
+					<button id="lang-en" class="text-xs px-2 py-1 rounded font-medium text-gray-600 hover:text-white transition lang-btn" data-lang="en">EN</button>
+				</div>
+		</header>
+		<main class="pt-14">
+			<slot />
+		</main>
+	</body>
+</html>
+
+<style is:global>
+	@import "tailwindcss";
+	body {
+		font-family: 'Inter', system-ui, -apple-system, sans-serif;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+	::selection {
+		background: rgba(168, 85, 247, 0.3);
+		color: white;
+	}
+	html { scroll-behavior: smooth; }
+	@keyframes twinkle {
+		0%, 100% { opacity: 0.3; }
+		50% { opacity: 1; }
+	}
+	@keyframes glow {
+		0%, 100% { box-shadow: 0 0 5px rgba(59, 130, 246, 0.1); }
+		50% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.2); }
+	}
+	@keyframes slideDown {
+		from { opacity: 0; transform: translateY(-10px); }
+		to { opacity: 1; transform: translateY(0); }
+	}
+	.star {
+		position: fixed;
+		width: 2px;
+		height: 2px;
+		background: white;
+		border-radius: 50%;
+		pointer-events: none;
+		z-index: 0;
+	}
+	.glow-line {
+		background: linear-gradient(90deg, transparent, rgba(59,130,246,0.3), transparent);
+		background-size: 200% 100%;
+		animation: shimmer 3s ease-in-out infinite;
+	}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+	const header = document.querySelector('header');
+	if (header) {
+		window.addEventListener('scroll', () => {
+			header.style.background = window.scrollY > 100 ? 'rgba(3, 7, 18, 0.95)' : 'rgba(3, 7, 18, 0.8)';
+			header.style.borderBottomColor = window.scrollY > 100 ? 'rgba(75, 85, 99, 0.5)' : 'rgba(75, 85, 99, 0.3)';
+		});
+	}
+
+	const btns = document.querySelectorAll('.lang-btn');
+	const activeLang = localStorage.getItem('ud-lang') || 'es';
+
+	btns.forEach(btn => {
+		const lang = btn.dataset.lang;
+		if (lang === activeLang) {
+			btn.classList.remove('text-gray-600');
+			btn.classList.add('text-white', 'bg-gray-800');
+		}
+		btn.addEventListener('click', () => {
+			localStorage.setItem('ud-lang', lang);
+			location.reload();
+		});
+	});
+});
+</script>

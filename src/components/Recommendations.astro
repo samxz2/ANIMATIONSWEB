@@ -1,0 +1,126 @@
+<section id="recomendaciones" class="border-t border-gray-800/50">
+	<div class="max-w-7xl mx-auto px-6 py-20">
+		<div class="text-center mb-16">
+			<h2 class="text-3xl md:text-5xl font-black mb-4">
+				<span class="bg-gradient-to-r from-green-400 via-emerald-500 to-teal-400 bg-clip-text text-transparent">
+					<span data-i18n="rec-titulo"></span>
+				</span>
+			</h2>
+			<p class="text-gray-400 max-w-xl mx-auto" data-i18n="rec-desc"></p>
+		</div>
+
+		<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+			<div class="bg-gray-900/30 border border-gray-800/60 rounded-2xl p-6 md:p-8 hover:border-gray-600 transition-all duration-300 hover:shadow-lg rec-card" style="transition-delay: 0s">
+				<div class="text-3xl mb-4">🛒</div>
+				<h3 class="text-xl font-bold text-white mb-2" data-i18n="rec-0-proj"></h3>
+				<p class="text-sm text-gray-500 mb-3" data-i18n="rec-0-desc"></p>
+				<div class="bg-gray-800/40 border border-gray-700/30 rounded-xl p-4 mb-6">
+					<p class="text-xs text-gray-400 leading-relaxed italic" data-i18n="rec-0-op"></p>
+				</div>
+				<div class="space-y-3">
+					{[0,1,2,3,4,5].map(i => (
+						<div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full mt-2 shrink-0 bg-gradient-to-r from-blue-500 to-cyan-500"></div><div class="min-w-0"><div class="text-sm font-medium text-white" data-i18n={`rec-0-s-${i}-n`}></div><div class="text-xs text-gray-500" data-i18n={`rec-0-s-${i}-r`}></div></div></div>
+					))}
+				</div>
+			</div>
+
+			<div class="bg-gray-900/30 border border-gray-800/60 rounded-2xl p-6 md:p-8 hover:border-gray-600 transition-all duration-300 hover:shadow-lg rec-card" style="transition-delay: 0.05s">
+				<div class="text-3xl mb-4">☁️</div>
+				<h3 class="text-xl font-bold text-white mb-2" data-i18n="rec-1-proj"></h3>
+				<p class="text-sm text-gray-500 mb-3" data-i18n="rec-1-desc"></p>
+				<div class="bg-gray-800/40 border border-gray-700/30 rounded-xl p-4 mb-6">
+					<p class="text-xs text-gray-400 leading-relaxed italic" data-i18n="rec-1-op"></p>
+				</div>
+				<div class="space-y-3">
+					{[0,1,2,3,4].map(i => (
+						<div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full mt-2 shrink-0 bg-gradient-to-r from-purple-500 to-pink-500"></div><div class="min-w-0"><div class="text-sm font-medium text-white" data-i18n={`rec-1-s-${i}-n`}></div><div class="text-xs text-gray-500" data-i18n={`rec-1-s-${i}-r`}></div></div></div>
+					))}
+				</div>
+			</div>
+
+			<div class="bg-gray-900/30 border border-gray-800/60 rounded-2xl p-6 md:p-8 hover:border-gray-600 transition-all duration-300 hover:shadow-lg rec-card" style="transition-delay: 0.1s">
+				<div class="text-3xl mb-4">📝</div>
+				<h3 class="text-xl font-bold text-white mb-2" data-i18n="rec-2-proj"></h3>
+				<p class="text-sm text-gray-500 mb-3" data-i18n="rec-2-desc"></p>
+				<div class="bg-gray-800/40 border border-gray-700/30 rounded-xl p-4 mb-6">
+					<p class="text-xs text-gray-400 leading-relaxed italic" data-i18n="rec-2-op"></p>
+				</div>
+				<div class="space-y-3">
+					{[0,1,2,3,4].map(i => (
+						<div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full mt-2 shrink-0 bg-gradient-to-r from-green-500 to-emerald-500"></div><div class="min-w-0"><div class="text-sm font-medium text-white" data-i18n={`rec-2-s-${i}-n`}></div><div class="text-xs text-gray-500" data-i18n={`rec-2-s-${i}-r`}></div></div></div>
+					))}
+				</div>
+			</div>
+
+			<div class="bg-gray-900/30 border border-gray-800/60 rounded-2xl p-6 md:p-8 hover:border-gray-600 transition-all duration-300 hover:shadow-lg rec-card" style="transition-delay: 0.15s">
+				<div class="text-3xl mb-4">👤</div>
+				<h3 class="text-xl font-bold text-white mb-2" data-i18n="rec-3-proj"></h3>
+				<p class="text-sm text-gray-500 mb-3" data-i18n="rec-3-desc"></p>
+				<div class="bg-gray-800/40 border border-gray-700/30 rounded-xl p-4 mb-6">
+					<p class="text-xs text-gray-400 leading-relaxed italic" data-i18n="rec-3-op"></p>
+				</div>
+				<div class="space-y-3">
+					{[0,1,2,3].map(i => (
+						<div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full mt-2 shrink-0 bg-gradient-to-r from-orange-500 to-red-500"></div><div class="min-w-0"><div class="text-sm font-medium text-white" data-i18n={`rec-3-s-${i}-n`}></div><div class="text-xs text-gray-500" data-i18n={`rec-3-s-${i}-r`}></div></div></div>
+					))}
+				</div>
+			</div>
+
+			<div class="bg-gray-900/30 border border-gray-800/60 rounded-2xl p-6 md:p-8 hover:border-gray-600 transition-all duration-300 hover:shadow-lg rec-card" style="transition-delay: 0.2s">
+				<div class="text-3xl mb-4">⚡</div>
+				<h3 class="text-xl font-bold text-white mb-2" data-i18n="rec-4-proj"></h3>
+				<p class="text-sm text-gray-500 mb-3" data-i18n="rec-4-desc"></p>
+				<div class="bg-gray-800/40 border border-gray-700/30 rounded-xl p-4 mb-6">
+					<p class="text-xs text-gray-400 leading-relaxed italic" data-i18n="rec-4-op"></p>
+				</div>
+				<div class="space-y-3">
+					{[0,1,2,3,4].map(i => (
+						<div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full mt-2 shrink-0 bg-gradient-to-r from-yellow-500 to-orange-500"></div><div class="min-w-0"><div class="text-sm font-medium text-white" data-i18n={`rec-4-s-${i}-n`}></div><div class="text-xs text-gray-500" data-i18n={`rec-4-s-${i}-r`}></div></div></div>
+					))}
+				</div>
+			</div>
+
+			<div class="bg-gray-900/30 border border-gray-800/60 rounded-2xl p-6 md:p-8 hover:border-gray-600 transition-all duration-300 hover:shadow-lg rec-card" style="transition-delay: 0.25s">
+				<div class="text-3xl mb-4">🔌</div>
+				<h3 class="text-xl font-bold text-white mb-2" data-i18n="rec-5-proj"></h3>
+				<p class="text-sm text-gray-500 mb-3" data-i18n="rec-5-desc"></p>
+				<div class="bg-gray-800/40 border border-gray-700/30 rounded-xl p-4 mb-6">
+					<p class="text-xs text-gray-400 leading-relaxed italic" data-i18n="rec-5-op"></p>
+				</div>
+				<div class="space-y-3">
+					{[0,1,2,3,4].map(i => (
+						<div class="flex items-start gap-3"><div class="w-1.5 h-1.5 rounded-full mt-2 shrink-0 bg-gradient-to-r from-indigo-500 to-purple-500"></div><div class="min-w-0"><div class="text-sm font-medium text-white" data-i18n={`rec-5-s-${i}-n`}></div><div class="text-xs text-gray-500" data-i18n={`rec-5-s-${i}-r`}></div></div></div>
+					))}
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	@keyframes recFadeIn {
+		from { opacity: 0; transform: translateY(30px); }
+		to { opacity: 1; transform: translateY(0); }
+	}
+	.rec-card {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	.rec-card.visible {
+		animation: recFadeIn 0.5s ease-out forwards;
+	}
+</style>
+
+<script>
+	(function() {
+		const observer = new IntersectionObserver((entries) => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('visible');
+					observer.unobserve(entry.target);
+				}
+			});
+		}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+		document.querySelectorAll('.rec-card').forEach(el => observer.observe(el));
+	})();
+</script>
